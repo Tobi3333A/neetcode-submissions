@@ -4,6 +4,5 @@ class Solution:
         for i in nums:
             if i in sett:
                 return True
-            else:
-                sett.add(i)
+            sett.add(i)
         return False
