@@ -8,20 +8,12 @@ class Solution:
     def reverseList(self, head: Optional[ListNode]) -> Optional[ListNode]:
         if not head:
             return None
-        if not head.next:
-            return head
-        curr = head
-        purr = head
-        lurr = head.next
-        durr = head
-
-        while durr:
-            purr = lurr
-            durr = lurr.next
-            lurr.next = curr
-            lurr = durr
-            
-            if curr == head:
-                curr.next = None
-            curr = purr
-        return curr
+        
+        curr, prev = head, None
+        while curr:
+            hold = curr.next
+            curr.next = prev
+            prev = curr
+            curr = hold
+        
+        return prev
