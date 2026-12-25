@@ -1,21 +1,18 @@
 class Solution:
     def isValid(self, s: str) -> bool:
         dictt = {
-            '(': ')',
-            '[': ']',
-            '{': '}'
+            "{": "}",
+            "[": "]",
+            "(": ")"
         }
-        arr = []
-
-        if len(s) % 2 != 0:
-            return False
-
-        for i in s:
-            if i in dictt:
-                arr.append(i)
+        
+        stack = []
+        for i in range(len(s) - 1, -1, -1):
+            if s[i] not in dictt:
+                stack.append(s[i])
             else:
-                if not arr:
+                if not stack or dictt[s[i]] != stack.pop():
                     return False
-                if dictt[arr.pop()] != i:
-                    return False
-        return len(arr) == 0
+
+        return len(stack) == 0
+        
