@@ -1,8 +1,11 @@
 class Solution:
     def twoSum(self, numbers: List[int], target: int) -> List[int]:
-        dictt = {}
-        for idx, val in enumerate(numbers):
-            if val in dictt:
-                return [dictt[val] + 1, idx+1]
+        left, right = 0, len(numbers) - 1
+
+        while left < right:
+            if numbers[left] + numbers[right] == target:
+                return [left+1, right+1]
+            elif numbers[left] + numbers[right] < target:
+                left += 1
             else:
-                dictt[target - val] = idx
+                right -= 1
