@@ -6,31 +6,28 @@
 
 class Solution:
     def addTwoNumbers(self, l1: Optional[ListNode], l2: Optional[ListNode]) -> Optional[ListNode]:
-
-        num1 = 0
-        mult = 1
+        prod = 1
+        first = 0
         while l1:
-            num1 += l1.val*mult
+            first += prod*l1.val
             l1 = l1.next
-            mult*=10
+            prod *= 10
 
-        num2 = 0
-        mult = 1
+        prod = 1
+        second = 0
         while l2:
-            num2 += l2.val*mult
+            second += prod*l2.val
             l2 = l2.next
-            mult*=10
-
-        addi = num1+num2
-
-        divd = 10
-        res = ListNode(addi%divd)
-        addi = addi//divd
-        head = res
-
-        while addi:
-            res.next = ListNode(addi%divd)
-            addi = addi//divd
-            res = res.next
+            prod *= 10
         
-        return head
+        summ = first + second
+        head = ListNode()
+        curr = head
+
+        while summ is not None:
+            curr.next = ListNode(summ % 10)
+            summ //= 10
+            if summ == 0: summ = None
+            curr = curr.next
+
+        return head.next
