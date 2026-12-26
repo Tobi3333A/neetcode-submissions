@@ -1,10 +1,12 @@
 class Solution:
     def plusOne(self, digits: List[int]) -> List[int]:
-        mult = 1
-        addi = 0
-        for i in reversed(digits):
-            addi += i*mult
-            mult*=10
-        addi += 1
+        carry = 1
 
-        return list(str(addi))
+        for i in range(len(digits)-1, -1, -1):
+            val = digits[i] + carry
+            carry = val // 10
+            digits[i] = val % 10
+            if carry and i == 0:
+                digits.insert(0, carry)
+        
+        return digits
